@@ -1,0 +1,771 @@
+/* ==========================================================================
+   あにまる・すぴんぬりえ - メインCSS
+   ========================================================================== */
+
+:root {
+  /* プライマリグラデーション（暖かみのあるポップな色合い） */
+  --primary-gradient: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+  --btn-gradient-hover: linear-gradient(135deg, #FF8E53 0%, #FF6B6B 100%);
+  
+  /* ルーレット各系統の代表カラー */
+  --theme-red: #FF3B30;
+  --theme-blue: #007AFF;
+  --theme-green: #34C759;
+  --theme-yellow: #FFCC00;
+  --theme-purple: #AF52DE;
+  --theme-pastel: #FFB7B2;
+  --theme-monotone: #3A3A3C;
+  
+  /* フォントファミリー */
+  --font-family: 'Outfit', 'Yusei Magic', 'Hiragino Kaku Gothic ProN', sans-serif;
+  
+  /* プレミアムグラスモルフィズム */
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-shadow: 0 15px 35px rgba(142, 142, 147, 0.15);
+  --glass-shadow-inner: inset 0 2px 5px rgba(255, 255, 255, 0.5);
+  
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 8px;
+  
+  --transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* --------------------------------------------------------------------------
+   ベース＆共通スタイル
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background: linear-gradient(135deg, #EEF2F7 0%, #D2E0EE 100%);
+  color: #2C3E50;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 浮遊する背景デコレーション（プレミアム感を演出） */
+.bg-decoration {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  animation: float-bg 20s infinite alternate ease-in-out;
+}
+
+.circle-1 {
+  width: 500px;
+  height: 500px;
+  background: rgba(255, 107, 107, 0.3);
+  top: -10%;
+  left: -10%;
+}
+
+.circle-2 {
+  width: 400px;
+  height: 400px;
+  background: rgba(0, 122, 255, 0.25);
+  bottom: -10%;
+  right: -5%;
+  animation-delay: -5s;
+}
+
+.circle-3 {
+  width: 300px;
+  height: 300px;
+  background: rgba(52, 199, 89, 0.2);
+  top: 40%;
+  right: 40%;
+  animation-delay: -10s;
+}
+
+@keyframes float-bg {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(50px, 30px) scale(1.1); }
+}
+
+.app-container {
+  width: 100%;
+  max-width: 1200px;
+  padding: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* グラスモルフィズムカード */
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+  padding: 24px;
+  transition: var(--transition-smooth);
+}
+
+/* --------------------------------------------------------------------------
+   スクリーン切り替え制御
+   -------------------------------------------------------------------------- */
+.screen {
+  display: none;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.screen.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   1. スタート画面
+   -------------------------------------------------------------------------- */
+.hero-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.main-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 12px;
+  text-shadow: 2px 2px 10px rgba(255, 107, 107, 0.15);
+  letter-spacing: 2px;
+}
+
+.sub-highlight {
+  font-size: 4rem;
+  display: inline-block;
+  transform: rotate(-3deg);
+  margin-left: 8px;
+  background: linear-gradient(135deg, #FF3B30 0%, #AF52DE 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tagline {
+  font-size: 1.2rem;
+  color: #6C7A89;
+  font-weight: 600;
+}
+
+.selection-container {
+  text-align: center;
+}
+
+.section-title {
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  width: 60%;
+  height: 4px;
+  background: var(--primary-gradient);
+  bottom: -8px;
+  left: 20%;
+  border-radius: 2px;
+}
+
+/* 動物選択グリッド */
+.animal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 28px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.animal-card {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--glass-shadow);
+  transition: var(--transition-smooth);
+}
+
+.animal-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(255, 107, 107, 0.15);
+  border-color: rgba(255, 107, 107, 0.4);
+}
+
+.animal-preview {
+  width: 150px;
+  height: 150px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.animal-preview svg {
+  width: 100%;
+  height: 100%;
+  transition: var(--transition-smooth);
+}
+
+.animal-card:hover .animal-preview svg {
+  transform: scale(1.1);
+}
+
+.animal-name {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #2C3E50;
+  margin-top: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   2. メインゲーム画面
+   -------------------------------------------------------------------------- */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.game-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  padding: 10px 20px;
+  border-radius: 50px;
+  box-shadow: var(--glass-shadow);
+}
+
+.status-label {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #7F8C8D;
+}
+
+.theme-badge {
+  font-weight: 800;
+  padding: 6px 16px;
+  border-radius: 20px;
+  color: #FFF;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  transition: var(--transition-smooth);
+  animation: badge-pulse 2s infinite ease-in-out;
+}
+
+@keyframes badge-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.theme-badge.red { background-color: var(--theme-red); }
+.theme-badge.blue { background-color: var(--theme-blue); }
+.theme-badge.green { background-color: var(--theme-green); }
+.theme-badge.yellow { background-color: var(--theme-yellow); color: #2C3E50; text-shadow: none; }
+.theme-badge.purple { background-color: var(--theme-purple); }
+.theme-badge.pastel { background-color: #FFAAA6; color: #2C3E50; text-shadow: none; }
+.theme-badge.monotone { background-color: var(--theme-monotone); }
+
+/* ゲーム全体のレイアウト */
+.game-layout {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 24px;
+}
+
+/* 左側コントロールパネル */
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.panel-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel-subtitle {
+  font-size: 0.85rem;
+  color: #7F8C8D;
+  margin-bottom: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   人生ゲーム風ルーレット
+   -------------------------------------------------------------------------- */
+.roulette-wrapper {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  margin: 10px auto;
+  border-radius: 50%;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15), 
+              inset 0 4px 10px rgba(255, 255, 255, 0.6),
+              inset 0 -4px 10px rgba(0, 0, 0, 0.15);
+  border: 10px solid #FFF;
+  background: #FFF;
+}
+
+/* 針（インジケーター）: 12時の位置に固定 */
+.roulette-pointer {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 40px;
+  z-index: 10;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+  pointer-events: none;
+}
+
+.roulette-pointer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-top: 25px solid #FF3B30;
+}
+
+/* 回転する円盤 */
+.roulette-wheel {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  /* conic-gradientで7分割 */
+  background: conic-gradient(
+    var(--theme-red) 0deg 51.4deg,
+    var(--theme-blue) 51.4deg 102.8deg,
+    var(--theme-green) 102.8deg 154.2deg,
+    var(--theme-yellow) 154.2deg 205.6deg,
+    var(--theme-purple) 205.6deg 257deg,
+    var(--theme-pastel) 257deg 308.4deg,
+    var(--theme-monotone) 308.4deg 360deg
+  );
+  transform: rotate(0deg);
+  /* JS側でtransitionを設定して回転に慣性をつけます */
+}
+
+/* ルーレット内の仕切り線 */
+.wheel-divider {
+  position: absolute;
+  width: 2px;
+  height: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  top: 0;
+  left: 50%;
+  transform-origin: bottom center;
+}
+
+/* 各カラーセクションのラベルテキスト */
+.wheel-label {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 25px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #FFF;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  transform-origin: center center;
+  pointer-events: none;
+}
+
+/* 黄色とパステルは黒文字にして視認性を高める */
+.wheel-label.dark-text {
+  color: #2C3E50;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+/* 中央のスピンボタン */
+.spin-center-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #FFF;
+  border: 5px solid #EAEAEA;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15), 
+              inset 0 2px 4px rgba(0,0,0,0.1);
+  cursor: pointer;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: var(--transition-smooth);
+}
+
+.spin-center-button span {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #E74C3C;
+  font-family: 'Outfit', sans-serif;
+  animation: pulse-text 1.5s infinite;
+}
+
+.spin-center-button:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  border-color: #FFF;
+  box-shadow: 0 10px 20px rgba(255, 107, 107, 0.25);
+}
+
+.spin-center-button:active {
+  transform: translate(-50%, -50%) scale(0.95);
+}
+
+@keyframes pulse-text {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* --------------------------------------------------------------------------
+   ブラシ設定
+   -------------------------------------------------------------------------- */
+.control-group {
+  margin-bottom: 18px;
+}
+
+.control-group:last-child {
+  margin-bottom: 0;
+}
+
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  color: #34495E;
+}
+
+.help-text {
+  font-size: 0.75rem;
+  color: #7F8C8D;
+  margin-top: -4px;
+  margin-bottom: 6px;
+}
+
+/* カスタムスライダー */
+.custom-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: #E2E8F0;
+  outline: none;
+  transition: background 0.3s;
+}
+
+.custom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary-gradient);
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(255, 107, 107, 0.3);
+  transition: transform 0.1s;
+}
+
+.custom-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* --------------------------------------------------------------------------
+   キャンバスエリア & ツールバー
+   -------------------------------------------------------------------------- */
+.canvas-area {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* アクションバー */
+.action-bar {
+  display: flex;
+  gap: 12px;
+  padding: 14px 24px;
+  justify-content: flex-end;
+}
+
+.btn {
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 800;
+  border-radius: 50px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-family);
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.btn-secondary {
+  background: #FFF;
+  color: #2C3E50;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+.btn-secondary:hover {
+  background: #F8F9FA;
+  transform: translateX(-4px);
+}
+
+.btn-action {
+  background: #FFF;
+  color: #34495E;
+}
+
+.btn-action:hover {
+  background: #F0F4F8;
+  color: #2980B9;
+  transform: translateY(-2px);
+}
+
+.btn-danger {
+  color: #E74C3C;
+}
+
+.btn-danger:hover {
+  background: #FDEDEC;
+  color: #C0392B;
+}
+
+.btn-success {
+  background: var(--primary-gradient);
+  color: #FFF;
+}
+
+.btn-success:hover {
+  background: var(--btn-gradient-hover);
+  box-shadow: 0 8px 20px rgba(255, 107, 107, 0.25);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* キャンバスカード */
+.canvas-card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #FFF;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.canvas-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1 / 1;
+  background: #FFF;
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* 描画用キャンバス */
+#paint-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-md);
+  cursor: crosshair;
+  touch-action: none; /* スマホでお絵かき中に画面がスクロールするのを防ぐ */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 前景の線画SVG */
+#svg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* マウスクリックを下のキャンバスに透過させる */
+  border-radius: var(--radius-md);
+  -webkit-touch-callout: none; /* スマホで長押しした時の画像を保存メニューを防ぐ */
+}
+
+/* --------------------------------------------------------------------------
+   パレットセクション
+   -------------------------------------------------------------------------- */
+.palette-card {
+  padding: 20px;
+}
+
+.palette-title {
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: #7F8C8D;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.palette-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+}
+
+.color-dot {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 4px solid #FFF;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: var(--transition-smooth);
+  position: relative;
+}
+
+.color-dot:hover {
+  transform: scale(1.15) translateY(-3px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+
+.color-dot.active {
+  transform: scale(1.2) translateY(-4px);
+  border-color: #2C3E50;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* アクティブインジケーター */
+.color-dot.active::after {
+  content: '\f00c';
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #FFF;
+  font-size: 0.9rem;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+/* パステルや黄色など、明るい色のアクティブチェックマークは黒にする */
+.color-dot.active.light-color::after {
+  color: #2C3E50;
+  text-shadow: none;
+}
+
+/* ルーレット回転中のオーバーレイ・無効化演出 */
+.disabled {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* --------------------------------------------------------------------------
+   レスポンシブメディアクエリ
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .control-panel {
+    order: 2;
+  }
+  
+  .canvas-area {
+    order: 1;
+  }
+  
+  .main-title {
+    font-size: 2.5rem;
+  }
+  
+  .sub-highlight {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .app-container {
+    padding: 12px;
+  }
+  
+  .card {
+    padding: 16px;
+  }
+  
+  .main-title {
+    font-size: 2rem;
+  }
+  
+  .sub-highlight {
+    font-size: 2.3rem;
+  }
+  
+  .game-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+  
+  .btn {
+    justify-content: center;
+  }
+}

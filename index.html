@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>あにまる・すぴん塗り絵 | Animal Roulette Coloring</title>
+  <meta name="description" content="くるくるルーレットを回して、出た色系統だけで動物たちをカラフルに塗る楽しい塗り絵ゲームです。">
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts: 親しみやすく美しい日本語・英語フォント -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Yusei+Magic&display=swap" rel="stylesheet">
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- 背景デコレーション -->
+  <div class="bg-decoration circle-1"></div>
+  <div class="bg-decoration circle-2"></div>
+  <div class="bg-decoration circle-3"></div>
+
+  <div class="app-container">
+    
+    <!-- ==========================================
+         1. スタート・絵の選択画面 (Start Screen)
+         ========================================== -->
+    <section id="start-screen" class="screen active">
+      <header class="hero-header">
+        <h1 class="main-title">あにまる・すぴん<span class="sub-highlight">ぬりえ</span></h1>
+        <p class="tagline">ルーレットを回して、出た色だけで動物たちをぬってみよう！</p>
+      </header>
+
+      <div class="selection-container">
+        <h2 class="section-title">ぬりたい絵をえらんでね</h2>
+        <div class="animal-grid" id="animal-grid">
+          <!-- JSで動的に選択肢を生成 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         2. メインの塗り絵画面 (Game Screen)
+         ========================================== -->
+    <section id="game-screen" class="screen">
+      <!-- 上部ツールバー -->
+      <header class="game-header">
+        <button id="btn-back" class="btn btn-secondary">
+          <i class="fa-solid fa-chevron-left"></i> えらびなおす
+        </button>
+        <div class="game-status">
+          <span class="status-label">いまのテーマ:</span>
+          <span id="current-theme-badge" class="theme-badge monotone">ルーレットを回そう！</span>
+        </div>
+      </header>
+
+      <div class="game-layout">
+        
+        <!-- 左側：操作パネル（ルーレット＆ブラシ調整） -->
+        <aside class="control-panel">
+          
+          <!-- ルーレットセクション -->
+          <div class="roulette-box card">
+            <h3 class="panel-title"><i class="fa-solid fa-spinner"></i> カラー・すぴんナー</h3>
+            <p class="panel-subtitle">クリックしてルーレットを回そう！</p>
+            
+            <div class="roulette-wrapper">
+              <!-- 人生ゲーム風のインジケーター（針） -->
+              <div class="roulette-pointer"></div>
+              
+              <!-- 回転する円盤 -->
+              <div class="roulette-wheel" id="roulette-wheel">
+                <!-- SVGなどで描画されるルーレットの盤面 -->
+              </div>
+              
+              <!-- 中央のスピンボタン -->
+              <button id="btn-spin" class="spin-center-button">
+                <span>SPIN!</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ブラシ設定セクション -->
+          <div class="brush-box card">
+            <h3 class="panel-title"><i class="fa-solid fa-paint-brush"></i> ブラシの設定</h3>
+            
+            <div class="control-group">
+              <div class="control-label">
+                <span>ふとさ (Size)</span>
+                <span id="val-brush-size">15px</span>
+              </div>
+              <input type="range" id="slider-brush-size" min="5" max="60" value="15" class="custom-slider">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>こさ (Opacity)</span>
+                <span id="val-brush-opacity">70%</span>
+              </div>
+              <p class="help-text">※かさねてぬると、どんどんこくなるよ！</p>
+              <input type="range" id="slider-brush-opacity" min="10" max="100" value="70" class="custom-slider">
+            </div>
+          </div>
+
+        </aside>
+
+        <!-- 中央・右側：キャンバス＆パレット -->
+        <main class="canvas-area">
+          <!-- アクションツールバー（キャンバス上部） -->
+          <div class="action-bar card">
+            <button id="btn-undo" class="btn btn-action" title="ひとつ前に戻す">
+              <i class="fa-solid fa-reply"></i> もどす
+            </button>
+            <button id="btn-reset" class="btn btn-action btn-danger" title="ぜんぶ消す">
+              <i class="fa-solid fa-trash-can"></i> やりなおす
+            </button>
+            <button id="btn-download" class="btn btn-action btn-success" title="画像として保存する">
+              <i class="fa-solid fa-download"></i> ほぞんする
+            </button>
+          </div>
+
+          <!-- キャンバスコンテナ -->
+          <div class="canvas-card card">
+            <div class="canvas-wrapper" id="canvas-wrapper">
+              <canvas id="paint-canvas"></canvas>
+              <!-- 前景に重ねる透明背景のSVG線画 -->
+              <div id="svg-overlay"></div>
+            </div>
+          </div>
+
+          <!-- パレットセクション -->
+          <div class="palette-card card">
+            <h4 class="palette-title"><i class="fa-solid fa-palette"></i> つかえる色 (Color Palette)</h4>
+            <div class="palette-colors" id="palette-colors">
+              <!-- ルーレット結果に応じて動的に色が追加される -->
+            </div>
+          </div>
+        </main>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 効果音（Web Audio APIで自作シンセを鳴らすため、外部ファイル不要で豪華なサウンドを鳴らします） -->
+
+  <script src="app.js"></script>
+</body>
+</html>
